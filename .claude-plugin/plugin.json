@@ -1,6 +1,6 @@
 {
   "name": "dependabot-review",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Daily job that reviews and merges safe Dependabot PRs across your GitHub repos with Claude.",
   "author": { "name": "Gajesh Bhat", "url": "https://github.com/gajeshbhat" },
   "repository": "https://github.com/gajeshbhat/dependabot-review",
