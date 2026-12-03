@@ -13,6 +13,12 @@ The script enforces the first two and the merge itself; Claude can only read the
 PR, so instructions hidden in a changelog cannot make it merge anything. Held PRs
 get one comment explaining why (repeated only after Dependabot pushes again).
 
+Claude's verdict is a filter on top of the hard rules, not a guarantee: a
+compromised upstream patch release with clean-looking notes can still be merged.
+To let new releases age before Dependabot proposes them, set
+[`cooldown`](https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference#cooldown-)
+in your repos' `dependabot.yml`.
+
 Requires Linux with systemd, an authenticated [`gh`](https://cli.github.com/)
 and Claude Code. Merges use your own `gh` login.
 
