@@ -1,0 +1,42 @@
+# dependabot-review
+
+A Claude Code plugin that runs a daily job to review and merge Dependabot PRs
+across every GitHub repo you own.
+
+A PR is merged only when all of these hold:
+
+- it is a semver **patch or minor** bump (a 0.x minor bump counts as major);
+- **all CI checks pass**;
+- a read-only Claude review of the release notes and diff answers MERGE.
+
+The script enforces the first two and the merge itself; Claude can only read the
+PR, so instructions hidden in a changelog cannot make it merge anything. Held PRs
+get one comment explaining why (repeated only after Dependabot pushes again).
+
+Requires Linux with systemd, an authenticated [`gh`](https://cli.github.com/)
+and Claude Code. Merges use your own `gh` login.
+
+## Install
+
+In Claude Code:
+
+```
+/plugin marketplace add gajeshbhat/dependabot-review
+/plugin install dependabot-review@dependabot-review
+```
+
+Then ask Claude to "set up dependabot-review". Or, without the plugin:
+
+```bash
+git clone https://github.com/gajeshbhat/dependabot-review && dependabot-review/scripts/install.sh
+```
+
+## Use
+
+- Preview: `DRY_RUN=1 ~/.local/bin/dependabot-review`
+- Run now: `systemctl --user start dependabot-review.service`
+- Logs: `journalctl --user -u dependabot-review`
+- Other time: `scripts/install.sh "Mon *-*-* 08:00"`
+- Remove: `scripts/install.sh --uninstall`
+
+The timer only runs while you are logged in; `loginctl enable-linger` lifts that.

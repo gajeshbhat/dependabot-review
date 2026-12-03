@@ -1,0 +1,14 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "dependabot-review",
+  "description": "Review and merge Dependabot PRs on a schedule with Claude Code.",
+  "owner": { "name": "Gajesh Bhat", "url": "https://github.com/gajeshbhat" },
+  "plugins": [
+    {
+      "name": "dependabot-review",
+      "description": "Daily job that reviews and merges safe Dependabot PRs across your GitHub repos.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}
